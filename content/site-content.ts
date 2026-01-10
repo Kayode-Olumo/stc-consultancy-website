@@ -9,7 +9,6 @@ export const siteContent = {
       { label: "Services", href: "#services" },
       { label: "Industries", href: "#industries" },
       { label: "Case Studies", href: "#case-studies" },
-      { label: "Insights", href: "#insights" },
       { label: "About", href: "#about" },
       { label: "Contact", href: "#contact" },
     ],
@@ -139,40 +138,7 @@ export const siteContent = {
     ],
   },
 
-  insights: {
-    sectionTitle: "Insights",
-    headline: "Perspectives on technology and transformation",
-    items: [
-      {
-        title: "The CIO's Guide to AI-Ready Data Architecture",
-        excerpt: "How to build the foundation for enterprise AI initiatives with modern data practices.",
-        category: "Data & AI",
-        date: "January 2026",
-        href: "#",
-      },
-      {
-        title: "Cloud Cost Optimisation: Beyond the Basics",
-        excerpt: "Advanced strategies for managing and reducing cloud spend without sacrificing performance.",
-        category: "Cloud",
-        date: "December 2025",
-        href: "#",
-      },
-      {
-        title: "Zero Trust: Implementation Roadmap for Enterprises",
-        excerpt: "A practical framework for adopting zero trust security architecture at scale.",
-        category: "Cyber",
-        date: "December 2025",
-        href: "#",
-      },
-      {
-        title: "Product-Led Transformation in Financial Services",
-        excerpt: "Lessons from leading banks on shifting to product-centric operating models.",
-        category: "Strategy",
-        date: "November 2025",
-        href: "#",
-      },
-    ],
-  },
+  // Removed insights section
 
   about: {
     sectionTitle: "About",
