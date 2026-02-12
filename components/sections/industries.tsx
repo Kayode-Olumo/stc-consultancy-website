@@ -10,15 +10,15 @@ export function Industries() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-charcoal">
-            Industries We Serve
+            {industries.headline}
           </h2>
           <p className="mt-4 text-text-medium text-lg max-w-2xl mx-auto">
-            Deep expertise across sectors, delivering transformative solutions
+            Public sector, enterprise, and regulated environments
           </p>
         </div>
 
         {/* Industries Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {industries.items.map((industry, index) => (
             <div
               key={index}

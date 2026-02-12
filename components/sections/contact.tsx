@@ -61,10 +61,32 @@ export function Contact() {
       <div id="contact-form" className="bg-charcoal py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
-            {/* Left - Heading */}
-            <div className="flex items-center justify-between">
-              <h3 className="font-serif text-4xl sm:text-5xl font-normal text-white">Contact us</h3>
-              <ArrowDown className="w-6 h-6 text-white/60 hidden lg:block" />
+            {/* Left - Heading & Contact Info */}
+            <div className="flex flex-col gap-8">
+              <div className="flex items-center justify-between">
+                <h3 className="font-serif text-4xl sm:text-5xl font-normal text-white">
+                  {contact.headline}
+                </h3>
+                <ArrowDown className="w-6 h-6 text-white/60 hidden lg:block" />
+              </div>
+              {contact.emails?.length > 0 && (
+                <div className="space-y-4">
+                  {contact.emails.map((item) => (
+                    <div key={item.email}>
+                      <p className="text-sm text-white/60">{item.label}</p>
+                      <a
+                        href={`mailto:${item.email}`}
+                        className="text-white hover:text-purple transition-colors font-medium"
+                      >
+                        {item.email}
+                      </a>
+                    </div>
+                  ))}
+                  {contact.alternativeContact?.address && (
+                    <p className="text-sm text-white/60 mt-4">{contact.alternativeContact.address}</p>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Right - Form */}

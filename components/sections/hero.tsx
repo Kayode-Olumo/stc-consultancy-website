@@ -1,7 +1,10 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { siteContent } from "@/content/site-content"
 
 export function Hero() {
+  const { hero } = siteContent
+
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Full-bleed background image */}
@@ -18,19 +21,18 @@ export function Hero() {
         <div className="max-w-3xl">
           {/* Elegant serif headline */}
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-white leading-[1.1]">
-            Leading innovation
-            <br />
-            <span className="text-white/90">across Nigeria</span>
+            {hero.headline}
           </h1>
+          <p className="mt-6 text-lg text-white/90 max-w-xl">{hero.subtext}</p>
 
           {/* White pill button with arrow */}
           <div className="mt-12">
             <Link
-              href="#contact"
+              href={hero.primaryCta.href}
               className="inline-flex items-center gap-3 bg-white text-charcoal py-4 px-8 rounded-full font-medium text-base hover:bg-white/90 transition-colors group"
             >
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              Book an Appointment
+              {hero.primaryCta.label}
             </Link>
           </div>
         </div>

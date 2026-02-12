@@ -15,17 +15,11 @@ export function About() {
             {/* Left - Content */}
             <div>
               <h2 className="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-charcoal leading-tight">
-                We are The Leading
-                <br />
-                Technology Consulting
-                <br />
-                Partner in the UK
+                {about.headline}
               </h2>
 
-              <p className="mt-8 text-text-medium text-lg leading-relaxed">
-                Whether you are a small, medium, or large enterprise, or a public sector organisation, we are the right
-                IT Consulting partner with the right skills and experience to help you move your business forward.
-              </p>
+              <p className="mt-8 text-text-medium text-lg leading-relaxed">{about.mission}</p>
+              <p className="mt-4 text-text-medium text-lg leading-relaxed">{about.description}</p>
 
               <div className="mt-10">
                 <Link
@@ -49,27 +43,75 @@ export function About() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              {/* Decorative accent */}
               <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-purple/10 rounded-full blur-2xl" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Values Section */}
+      {/* What We Do & How We Work */}
       <div className="bg-cream py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h3 className="font-serif text-3xl sm:text-4xl font-normal text-charcoal">Our Values</h3>
-          </div>
-
-          <div className="grid gap-8 sm:grid-cols-3">
-            {about.values.map((value, index) => (
-              <div key={index} className="text-center p-8">
-                <h4 className="text-xl font-semibold text-charcoal mb-4">{value.title}</h4>
-                <p className="text-text-medium leading-relaxed">{value.description}</p>
+          <div className="grid lg:grid-cols-2 gap-16">
+            {/* What We Do */}
+            <div>
+              <h3 className="font-serif text-3xl font-normal text-charcoal mb-8">
+                {about.whatWeDo.title}
+              </h3>
+              <div className="space-y-8">
+                <div>
+                  <h4 className="text-lg font-semibold text-charcoal mb-3">
+                    {about.whatWeDo.enterprise.title}
+                  </h4>
+                  <ul className="space-y-2 text-text-medium">
+                    {about.whatWeDo.enterprise.items.map((item, i) => (
+                      <li key={i} className="flex gap-2">
+                        <span className="text-purple">•</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold text-charcoal mb-3">
+                    {about.whatWeDo.communication.title}
+                  </h4>
+                  <ul className="space-y-2 text-text-medium">
+                    {about.whatWeDo.communication.items.map((item, i) => (
+                      <li key={i} className="flex gap-2">
+                        <span className="text-purple">•</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            ))}
+            </div>
+
+            {/* How We Work & Values */}
+            <div>
+              <h3 className="font-serif text-3xl font-normal text-charcoal mb-8">
+                {about.howWeWork.title}
+              </h3>
+              <ul className="space-y-4 mb-16">
+                {about.howWeWork.items.map((item, i) => (
+                  <li key={i} className="flex gap-2 text-text-medium">
+                    <span className="text-purple">•</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className="font-serif text-2xl font-normal text-charcoal mb-6">Our Values</h3>
+              <div className="grid gap-6 sm:grid-cols-1">
+                {about.values.map((value, index) => (
+                  <div key={index}>
+                    <h4 className="text-lg font-semibold text-charcoal mb-2">{value.title}</h4>
+                    <p className="text-text-medium text-sm">{value.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
