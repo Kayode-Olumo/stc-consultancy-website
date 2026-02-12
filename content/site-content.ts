@@ -18,7 +18,7 @@ export const siteContent = {
   },
 
   hero: {
-    headline: "Leading innovation across the UK and Nigeria",
+    headline: `Building a New Era of Worldwide Innovation`,
     subtext:
       "Our services are developed to meet operational, security, and quality-of-service requirements across regulated markets.",
     primaryCta: {
