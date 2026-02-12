@@ -17,8 +17,8 @@ export function Footer() {
               <span className="text-sm font-medium tracking-wide uppercase text-white">{brand.fullName}</span>
             </Link>
             <p className="mt-6 text-white/60 max-w-md leading-relaxed">
-              Leading technology consulting partner delivering strategy, innovation, and measurable outcomes for
-              enterprise transformation.
+              Enabling secure, reliable technology and communication services that empower businesses to scale and
+              individuals to stay connected — across the UK and Nigeria.
             </p>
           </div>
 
@@ -42,13 +42,17 @@ export function Footer() {
           <div>
             <h4 className="text-sm font-semibold text-white mb-4">Contact</h4>
             <div className="flex flex-col gap-3 text-sm text-white/60">
-              <a href={`mailto:${contact.alternativeContact.email}`} className="hover:text-purple transition-colors">
-                {contact.alternativeContact.email}
-              </a>
-              <a href={`tel:${contact.alternativeContact.phone}`} className="hover:text-purple transition-colors">
-                {contact.alternativeContact.phone}
-              </a>
-              <p>{contact.alternativeContact.address}</p>
+              {contact.emails?.map((item) => (
+                <div key={item.email}>
+                  <span className="block text-white/80 text-xs mb-0.5">{item.label}</span>
+                  <a href={`mailto:${item.email}`} className="hover:text-purple transition-colors">
+                    {item.email}
+                  </a>
+                </div>
+              ))}
+              {contact.alternativeContact?.address && (
+                <p className="mt-2">{contact.alternativeContact.address}</p>
+              )}
             </div>
           </div>
         </div>

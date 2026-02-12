@@ -7,7 +7,7 @@ const serviceIcons = [
   { icon: Cloud, color: "text-purple" },
   { icon: Database, color: "text-purple" },
   { icon: Cpu, color: "text-purple" },
-  { icon: Shield, color: "text-purple" },
+  { icon: Layers, color: "text-purple" },
 ]
 
 export function Services() {
@@ -19,8 +19,11 @@ export function Services() {
         {/* Section Header - Serif style */}
         <div className="text-center mb-16">
           <h2 className="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-charcoal">
-            Our Featured Services
+            {services.headline}
           </h2>
+          {services.intro && (
+            <p className="mt-4 text-text-medium text-lg max-w-2xl mx-auto">{services.intro}</p>
+          )}
         </div>
 
         {/* Services Grid - Clean card style */}
